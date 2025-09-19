@@ -1,0 +1,324 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  width: 250px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.notes-form-container {
+  background: #fff;
+  padding: 32px 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(79, 140, 255, 0.10);
+  max-width: 420px;
+  margin: 32px auto;
+}
+
+.notes-form-label {
+  display: block;
+  font-weight: 600;
+  color: #235390;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.notes-form-input,
+.notes-form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #4f8cff;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  background: #f7faff;
+  transition: border 0.2s;
+}
+
+.notes-form-input:focus,
+.notes-form-textarea:focus {
+  border: 2px solid #235390;
+  outline: none;
+  background: #eaf2ff;
+}
+
+.add-note-btn {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(67, 233, 123, 0.10);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.add-note-btn:hover,
+.add-note-btn:focus {
+  background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+  transform: translateY(-2px) scale(1.03);
+  outline: none;
+}
+
+/* Notes List Container */
+.notes-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 32px auto 0 auto;
+  max-width: 900px;
+  justify-content: center;
+}
+
+/* Note Card */
+.note-card {
+  background: #f7faff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(79, 140, 255, 0.10);
+  padding: 22px 26px 18px 26px;
+  min-width: 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.2s, transform 0.1s;
+  position: relative;
+}
+
+.note-card:hover {
+  box-shadow: 0 6px 24px rgba(67, 233, 123, 0.13);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.note-card h3 {
+  color: #235390;
+  margin-bottom: 8px;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.note-card p {
+  color: #333;
+  font-size: 1.02rem;
+  margin-bottom: 18px;
+}
+
+/* Button Group */
+.note-card > div:last-child {
+  display: flex;
+  gap: 12px;
+}
+
+/* Edit Button */
+.edit-btn {
+  background: linear-gradient(90deg, #4f8cff 0%, #235390 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 18px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.edit-btn:hover,
+.edit-btn:focus {
+  background: linear-gradient(90deg, #235390 0%, #4f8cff 100%);
+  transform: scale(1.05);
+  outline: none;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 18px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.delete-btn:hover,
+.delete-btn:focus {
+  background: linear-gradient(90deg, #f09819 0%, #ff5858 100%);
+  transform: scale(1.05);
+  outline: none;
+}
+
+/* Message Styling */
+.message {
+  text-align: center;
+  margin: 18px 0 0 0;
+  color: #43e97b;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+/* Auth Form Container */
+.auth-form-container {
+  background: #fff;
+  padding: 36px 32px 32px 32px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(79, 140, 255, 0.10);
+  max-width: 400px;
+  margin: 48px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-form-title {
+  color: #235390;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.auth-form-label {
+  display: block;
+  font-weight: 600;
+  color: #235390;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.auth-form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #4f8cff;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  background: #f7faff;
+  transition: border 0.2s;
+}
+
+.auth-form-input:focus {
+  border: 2px solid #235390;
+  outline: none;
+  background: #eaf2ff;
+}
+
+.auth-btn {
+  background: linear-gradient(90deg, #4f8cff 0%, #235390 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(79, 140, 255, 0.10);
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 8px;
+}
+
+.auth-btn:hover,
+.auth-btn:focus {
+  background: linear-gradient(90deg, #235390 0%, #4f8cff 100%);
+  transform: translateY(-2px) scale(1.03);
+  outline: none;
+}
+
+.auth-link {
+  color: #4f8cff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 18px;
+  display: inline-block;
+  transition: color 0.2s;
+}
+
+.auth-link:hover {
+  color: #235390;
+  text-decoration: underline;
+}
+
+.auth-message {
+  text-align: center;
+  margin: 12px 0 0 0;
+  color: #ff5858;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+/* Home Hero Section */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  background: linear-gradient(90deg, #eaf2ff 0%, #f7faff 100%);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(79, 140, 255, 0.08);
+  margin: 40px auto 0 auto;
+  max-width: 700px;
+  padding: 48px 32px;
+}
+
+.home-title {
+  color: #235390;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.home-desc {
+  color: #333;
+  font-size: 1.18rem;
+  margin-bottom: 32px;
+  text-align: center;
+  max-width: 500px;
+}
+
+.home-btn-group {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.home-btn {
+  background: linear-gradient(90deg, #4f8cff 0%, #43e97b 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 36px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(67, 233, 123, 0.10);
+  transition: background 0.2s, transform 0.1s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.home-btn:hover,
+.home-btn:focus {
+  background: linear-gradient(90deg, #43e97b 0%, #4f8cff 100%);
+  transform: translateY(-2px) scale(1.03);
+  outline: none;
+}
