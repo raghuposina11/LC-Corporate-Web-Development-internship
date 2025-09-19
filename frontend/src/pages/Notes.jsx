@@ -9,15 +9,17 @@ const Notes = () => {
   const [message, setMessage] = useState("");
 
   const token = localStorage.getItem("token");
+  const BASE_URL = "https://lc-corporate-web-development-internship.onrender.com/api/notes";
 
   const fetchNotes = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/notes", {
+      const res = await axios.get(BASE_URL, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setNotes(res.data);
     } catch (err) {
       console.error(err);
+      setMessage("Failed to fetch notes.");
     }
   };
 
@@ -30,14 +32,14 @@ const Notes = () => {
     try {
       if (editingId) {
         await axios.put(
-          `http://localhost:5000/api/notes/${editingId}`,
+          `${BASE_URL}/${editingId}`,
           { title, description },
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setMessage("Note updated successfully!");
       } else {
         await axios.post(
-          "http://localhost:5000/api/notes",
+          BASE_URL,
           { title, description },
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -61,7 +63,7 @@ const Notes = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/notes/${id}`, {
+      await axios.delete(`${BASE_URL}/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setMessage("Note deleted successfully!");

@@ -6,7 +6,7 @@ const auth = (req, res, next) => {
 
   try {
     const verified = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = verified.id;
+    req.user = { id: verified.id };
     next();
   } catch (err) {
     res.status(400).json({ message: "Invalid Token" });

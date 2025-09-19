@@ -7,18 +7,18 @@ const Register = () => {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const navigate = useNavigate(); // for redirecting after registration
+  const navigate = useNavigate(); // redirect after registration
 
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/register", {
-        name,
-        email,
-        password,
-      });
+      const res = await axios.post(
+        "https://lc-corporate-web-development-internship.onrender.com/api/auth/register",
+        { name, email, password }
+      );
       setMessage(res.data.message || "Registered successfully!");
-      // redirect to login after 1 second
+      
+      // Redirect to login after 1 second
       setTimeout(() => {
         navigate("/login");
       }, 1000);
@@ -30,9 +30,8 @@ const Register = () => {
   return (
     <form className="auth-form-container" onSubmit={handleRegister}>
       <div className="auth-form-title">Register</div>
-      <label className="auth-form-label" htmlFor="name">
-        Name
-      </label>
+
+      <label className="auth-form-label" htmlFor="name">Name</label>
       <input
         className="auth-form-input"
         type="text"
@@ -42,9 +41,8 @@ const Register = () => {
         placeholder="Enter your name"
         required
       />
-      <label className="auth-form-label" htmlFor="email">
-        Email
-      </label>
+
+      <label className="auth-form-label" htmlFor="email">Email</label>
       <input
         className="auth-form-input"
         type="email"
@@ -54,9 +52,8 @@ const Register = () => {
         placeholder="Enter your email"
         required
       />
-      <label className="auth-form-label" htmlFor="password">
-        Password
-      </label>
+
+      <label className="auth-form-label" htmlFor="password">Password</label>
       <input
         className="auth-form-input"
         type="password"
@@ -66,10 +63,10 @@ const Register = () => {
         placeholder="Enter your password"
         required
       />
-      <button className="auth-btn" type="submit">
-        Register
-      </button>
+
+      <button className="auth-btn" type="submit">Register</button>
       {message && <div className="auth-message">{message}</div>}
+
       <Link className="auth-link" to="/login">
         Already have an account? Login
       </Link>
